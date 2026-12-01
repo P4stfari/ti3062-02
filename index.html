@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Gestión TI3062</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <strong id="marca-titulo">Sistema de Gestión TI3062</strong>
+      <span id="marca-sub" class="sub"></span>
+    </div>
+    <div class="acciones-globales">
+      <span id="estado-guardado" class="estado">Cargando…</span>
+      <button id="btn-pdf" class="btn primario" type="button">Generar PDF</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="menu" class="menu" aria-label="Módulos"></nav>
+    <main id="contenido" class="contenido"></main>
+  </div>
+
+  <dialog id="dialogo">
+    <form id="form-dialogo" method="dialog">
+      <h2 id="dialogo-titulo">Editar</h2>
+      <div id="dialogo-campos" class="campos"></div>
+      <div class="dialogo-acciones">
+        <button type="button" class="btn" id="btn-cancelar">Cancelar</button>
+        <button type="submit" class="btn primario" id="btn-guardar">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <input type="file" id="input-importar" accept="application/json,.json" hidden>
+
+  <script src="lib/jspdf.umd.min.js"></script>
+  <script src="lib/jspdf.plugin.autotable.min.js"></script>
+  <script src="js/esquema.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pdf.js"></script>
+</body>
+</html>
