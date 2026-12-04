@@ -1,0 +1,21 @@
+# ti3062-02 · archivos que NUNCA se suben a GitHub
+# Llaves y certificados privados
+*.pem
+*.key
+*.ppk
+id_*
+# Credenciales reales de la app (solo se sube app.ini.ejemplo)
+app.ini
+*.env
+.env*
+# Claves de cifrado de MariaDB y LUKS
+keyfile*
+*.enc
+# Respaldos de la base de datos
+*.sql.gz
+*.dump
+respaldos/
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
