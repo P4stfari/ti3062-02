@@ -1,0 +1,1297 @@
+{
+  "version": 1,
+  "actualizado": null,
+  "meta": {
+    "titulo": "Proyecto Integrador Cloud AWS – Lista 02",
+    "estudiante": "Estudiante 02",
+    "numeroLista": "02",
+    "asignatura": "TI3062 Gestión de Seguridad de la Información",
+    "docente": "Daniel Ruz Moreno",
+    "sede": "La Serena",
+    "fechaEntrega": "2026-12-10",
+    "urlSistema": "https://ti3062-02.pages.dev",
+    "urlRepositorio": "https://github.com/USUARIO/ti3062-02"
+  },
+  "hitos": [
+    {
+      "id": "HITO-01",
+      "nombre": "Diseño y planificación",
+      "fecha": "2026-12-03",
+      "descripcion": "Problemática, requerimientos, análisis cloud, controles NIST y sistema de gestión publicado."
+    },
+    {
+      "id": "HITO-02",
+      "nombre": "Implementación en AWS y endurecimiento",
+      "fecha": "2026-12-07",
+      "descripcion": "VPC-02, Security Groups, instancias web-02 y bd-02, aplicación del caso, hardening, respaldo y snapshots."
+    },
+    {
+      "id": "HITO-03",
+      "nombre": "Validación y cierre",
+      "fecha": "2026-12-10",
+      "descripcion": "Pruebas P1 a P8, hallazgos, análisis CIA, riesgos residuales, Gobierno TI, mejoras y PDF final."
+    }
+  ],
+  "tareas": [
+    {
+      "id": "T-01",
+      "hito": "HITO-01",
+      "nombre": "Definir problemática, actores y requerimientos RF/RNF",
+      "rol": "Administración",
+      "responsable": "Estudiante 02",
+      "inicio": "2026-12-01",
+      "termino": "2026-12-02",
+      "dependencia": "",
+      "estado": "En curso"
+    },
+    {
+      "id": "T-02",
+      "hito": "HITO-01",
+      "nombre": "Publicar el sistema de gestión en GitHub y Cloudflare Pages",
+      "rol": "Desarrollo",
+      "responsable": "Estudiante 02",
+      "inicio": "2026-12-01",
+      "termino": "2026-12-02",
+      "dependencia": "",
+      "estado": "En curso"
+    },
+    {
+      "id": "T-03",
+      "hito": "HITO-01",
+      "nombre": "Comparar alternativas cloud con calculadoras oficiales",
+      "rol": "Administración",
+      "responsable": "Estudiante 02",
+      "inicio": "2026-12-02",
+      "termino": "2026-12-03",
+      "dependencia": "T-01",
+      "estado": "En curso"
+    },
+    {
+      "id": "T-04",
+      "hito": "HITO-01",
+      "nombre": "Seleccionar controles NIST SP 800-53 y mapearlos por capas",
+      "rol": "Auditoría",
+      "responsable": "Estudiante 02",
+      "inicio": "2026-12-02",
+      "termino": "2026-12-03",
+      "dependencia": "T-01",
+      "estado": "En curso"
+    },
+    {
+      "id": "T-05",
+      "hito": "HITO-02",
+      "nombre": "Crear VPC-02, subredes, IGW-02 y tablas de rutas",
+      "rol": "Administración",
+      "responsable": "Estudiante 02",
+      "inicio": "2026-12-02",
+      "termino": "2026-12-02",
+      "dependencia": "T-03",
+      "estado": "Completada"
+    },
+    {
+      "id": "T-06",
+      "hito": "HITO-02",
+      "nombre": "Crear Security Groups y lanzar EC2 web-02 y bd-02",
+      "rol": "Administración",
+      "responsable": "Estudiante 02",
+      "inicio": "2026-12-02",
+      "termino": "2026-12-02",
+      "dependencia": "T-05",
+      "estado": "Completada"
+    },
+    {
+      "id": "T-07",
+      "hito": "HITO-02",
+      "nombre": "Desplegar la aplicación en web-02 conectada a MariaDB (API PHP, tablas hitos─tareas)",
+      "rol": "Desarrollo",
+      "responsable": "Estudiante 02",
+      "inicio": "2026-12-03",
+      "termino": "2026-12-05",
+      "dependencia": "T-06",
+      "estado": "En curso"
+    },
+    {
+      "id": "T-08",
+      "hito": "HITO-02",
+      "nombre": "Endurecer SO: grupos, usuarios, sudoers, SSH y UFW",
+      "rol": "Administración",
+      "responsable": "Estudiante 02",
+      "inicio": "2026-12-02",
+      "termino": "2026-12-06",
+      "dependencia": "T-06",
+      "estado": "En curso"
+    },
+    {
+      "id": "T-09",
+      "hito": "HITO-02",
+      "nombre": "Configurar MFA TOTP, volumen LUKS en /respaldos y auditd",
+      "rol": "Administración",
+      "responsable": "Estudiante 02",
+      "inicio": "2026-12-06",
+      "termino": "2026-12-07",
+      "dependencia": "T-08",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "T-10",
+      "hito": "HITO-02",
+      "nombre": "Respaldo automatizado (cron), restauración y snapshots",
+      "rol": "Administración",
+      "responsable": "Estudiante 02",
+      "inicio": "2026-12-02",
+      "termino": "2026-12-07",
+      "dependencia": "T-09",
+      "estado": "En curso"
+    },
+    {
+      "id": "T-11",
+      "hito": "HITO-03",
+      "nombre": "Ejecutar pruebas P1 a P8 y registrar evidencias",
+      "rol": "Auditoría",
+      "responsable": "Estudiante 02",
+      "inicio": "2026-12-02",
+      "termino": "2026-12-08",
+      "dependencia": "T-10",
+      "estado": "En curso"
+    },
+    {
+      "id": "T-12",
+      "hito": "HITO-03",
+      "nombre": "Registrar hallazgos, análisis CIA, riesgos residuales y mejoras",
+      "rol": "Auditoría",
+      "responsable": "Estudiante 02",
+      "inicio": "2026-12-08",
+      "termino": "2026-12-09",
+      "dependencia": "T-11",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "T-13",
+      "hito": "HITO-03",
+      "nombre": "Generar PDF final, exportar JSON y preparar la defensa",
+      "rol": "Desarrollo",
+      "responsable": "Estudiante 02",
+      "inicio": "2026-12-09",
+      "termino": "2026-12-10",
+      "dependencia": "T-12",
+      "estado": "Pendiente"
+    },
+    {
+      "id": "T-14",
+      "hito": "HITO-02",
+      "nombre": "Cifrar la BD en reposo (InnoDB) y en tránsito (TLS) y publicar la app por HTTPS",
+      "rol": "Administración",
+      "responsable": "Estudiante 02",
+      "inicio": "2026-12-03",
+      "termino": "2026-12-05",
+      "dependencia": "T-07",
+      "estado": "Pendiente"
+    }
+  ],
+  "problematica": {
+    "contexto": "[Completar cuando se defina la temática de la aplicación del caso (Paso 2).]",
+    "actores": "[Completar cuando se defina la temática de la aplicación del caso (Paso 2).]",
+    "procesos": "[Completar cuando se defina la temática de la aplicación del caso (Paso 2).]",
+    "necesidades": "[Completar cuando se defina la temática de la aplicación del caso (Paso 2).]"
+  },
+  "caracteristicas": [
+    {
+      "id": "C-01",
+      "nombre": "Servicio web expuesto a Internet",
+      "tipo": "Servicio afectado",
+      "descripcion": "La aplicación del caso se publica por HTTP/HTTPS desde la subred pública, mientras la base de datos permanece aislada en la subred privada."
+    },
+    {
+      "id": "C-02",
+      "nombre": "Restricciones de AWS Academy",
+      "tipo": "Restricción técnica",
+      "descripcion": "No se permite administrar IAM, CloudTrail ni cifrado de EBS; la identidad, el MFA, el cifrado y la auditoría se aplican en el sistema operativo."
+    },
+    {
+      "id": "C-03",
+      "nombre": "Acceso diferenciado por rol",
+      "tipo": "Necesidad de acceso",
+      "descripcion": "Administración, desarrollo y auditoría requieren permisos distintos y mínimos sobre las instancias."
+    },
+    {
+      "id": "C-04",
+      "nombre": "Continuidad del servicio",
+      "tipo": "Continuidad operativa",
+      "descripcion": "Los datos deben respaldarse a diario y poder restaurarse ante fallas o errores."
+    }
+  ],
+  "requerimientos": [
+    {
+      "id": "RF-01",
+      "tipo": "Funcional",
+      "categoria": "Funcional",
+      "descripcion": "La aplicación permite registrar datos mediante un formulario que los inserta en la base de datos.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RF-02",
+      "tipo": "Funcional",
+      "categoria": "Funcional",
+      "descripcion": "La aplicación muestra un listado de los registros leídos desde la base de datos.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RF-03",
+      "tipo": "Funcional",
+      "categoria": "Funcional",
+      "descripcion": "La aplicación valida los datos del formulario antes de insertarlos.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "RF-04",
+      "tipo": "Funcional",
+      "categoria": "Funcional",
+      "descripcion": "La base de datos relaciona al menos 2 tablas (hitos 1─N tareas) y la vista muestra la información relacionada (cada tarea con el nombre de su hito).",
+      "prioridad": "Media"
+    },
+    {
+      "id": "RNF-01",
+      "tipo": "No funcional",
+      "categoria": "Seguridad",
+      "descripcion": "El acceso administrativo a las instancias se realiza solo por SSH con llave ED25519 y TOTP para el grupo administrador.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RNF-02",
+      "tipo": "No funcional",
+      "categoria": "Seguridad",
+      "descripcion": "La base de datos no tiene IP pública ni salida a Internet y solo acepta conexiones desde sg-web-02 con un usuario exclusivo de la aplicación.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RNF-03",
+      "tipo": "No funcional",
+      "categoria": "Seguridad",
+      "descripcion": "Los respaldos se almacenan cifrados (LUKS) y los cambios críticos quedan auditados con auditd.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RNF-04",
+      "tipo": "No funcional",
+      "categoria": "Disponibilidad",
+      "descripcion": "Se ejecuta un respaldo diario automatizado con restauración probada y snapshots de ambos volúmenes.",
+      "prioridad": "Alta"
+    },
+    {
+      "id": "RNF-05",
+      "tipo": "No funcional",
+      "categoria": "Rendimiento",
+      "descripcion": "La aplicación responde en menos de 2 segundos en instancias de tamaño micro con carga académica.",
+      "prioridad": "Media"
+    },
+    {
+      "id": "RNF-06",
+      "tipo": "No funcional",
+      "categoria": "Seguridad",
+      "descripcion": "Los datos de la aplicación se almacenan cifrados en la base de datos (cifrado de tablas InnoDB con AES) y viajan cifrados con TLS 1.2 o superior entre web-02 y bd-02 y entre el usuario y web-02 (HTTPS).",
+      "prioridad": "Alta"
+    }
+  ],
+  "dependencias": {
+    "dependencias": "Cuenta AWS Academy activa (laboratorio encendido); VPC-02 con IGW-02 y tablas de rutas; instancias EC2 web-02 y bd-02 (Amazon Linux 2023); Apache 2.4 + PHP 8 (php-fpm, pdo_mysql) en web-02; MariaDB 10.5 en bd-02 con la base ti3062_02; conectividad web-02 → bd-02 por 3306 con TLS; CA propia para los certificados de MariaDB; claves de cifrado de MariaDB (file_key_management) y volumen LUKS /respaldos en bd-02; GitHub y Cloudflare Pages para el sistema de gestión.",
+    "limitaciones": "AWS Academy no permite IAM, CloudTrail ni cifrado de volúmenes EBS, por lo que el cifrado en reposo se aplica en el motor (cifrado de tablas InnoDB) y en el SO (LUKS); Data Lifecycle Manager no está disponible (snapshots manuales); las sesiones del laboratorio expiran y apagan las instancias y la IP pública de web-02 cambia en cada arranque (sin dominio no se puede emitir un certificado HTTPS público); la subred privada no debe tener salida a Internet en el estado final; las evidencias no pueden incluir llaves privadas, claves, secretos MFA, códigos QR ni códigos de emergencia."
+  },
+  "proveedores": [
+    {
+      "id": "ALT-01",
+      "proveedor": "Amazon Web Services (AWS)",
+      "servicio": "Amazon EC2 (Ubuntu Server) en una VPC propia con subred pública y privada, Internet Gateway y Security Groups.",
+      "compatibilidad": "Compatible con todos los RF/RNF; es la plataforma disponible en AWS Academy.",
+      "seguridad": "Security Groups con estado, NACL, aislamiento por subredes; IAM, KMS y CloudTrail existen pero no están habilitados en AWS Academy.",
+      "disponibilidad": "Múltiples zonas de disponibilidad por región; snapshots EBS; SLA de EC2 de 99,99% por región.",
+      "costo": "",
+      "fuenteCosto": "https://calculator.aws/",
+      "detalleCosto": "[Completar con la estimación de 2 instancias t3.micro + volúmenes EBS en la calculadora oficial.]",
+      "beneficios": "Plataforma usada en el curso, documentación amplia, control fino de red.",
+      "limitaciones": "Restricciones de AWS Academy (sin IAM, CloudTrail ni cifrado EBS) y sesiones con tiempo limitado.",
+      "riesgos": "Pérdida de recursos al expirar el laboratorio; configuración errónea de Security Groups."
+    },
+    {
+      "id": "ALT-02",
+      "proveedor": "Microsoft Azure",
+      "servicio": "Azure Virtual Machines (Ubuntu Server) en una Virtual Network con subredes y Network Security Groups.",
+      "compatibilidad": "Compatible con los RF/RNF; requiere cuenta propia o de estudiante.",
+      "seguridad": "Network Security Groups, Microsoft Entra ID, Azure Key Vault y cifrado de discos administrados.",
+      "disponibilidad": "Zonas de disponibilidad, conjuntos de disponibilidad y Azure Backup.",
+      "costo": "",
+      "fuenteCosto": "https://azure.microsoft.com/es-es/pricing/calculator/",
+      "detalleCosto": "[Completar con la estimación de 2 máquinas B1s + discos administrados en la calculadora oficial.]",
+      "beneficios": "Integración con identidades Microsoft y cifrado de discos por defecto.",
+      "limitaciones": "No es la plataforma del curso; créditos de estudiante limitados.",
+      "riesgos": "Curva de aprendizaje y diferencias de nomenclatura respecto a lo visto en clases."
+    }
+  ],
+  "seleccion": {
+    "proveedor": "Amazon Web Services (AWS)",
+    "requerimientos": [
+      "RF-01",
+      "RF-02",
+      "RNF-01",
+      "RNF-02",
+      "RNF-04"
+    ],
+    "justificacion": "[Completar: justificar AWS frente a los RF/RNF, las capacidades del proveedor, los controles disponibles y los lineamientos de Gobierno TI.]"
+  },
+  "controles": [
+    {
+      "id": "AC-6",
+      "nombre": "Privilegio mínimo",
+      "riesgo": "Uso indebido de permisos administrativos por usuarios no autorizados.",
+      "aplicacion": "Grupos funcionales y reglas en /etc/sudoers.d/ con comandos específicos en web-02 y bd-02; usuario de BD solo con privilegios sobre ti3062_02.",
+      "capa": "Identidad",
+      "requerimiento": [
+        "RNF-01",
+        "RNF-02"
+      ],
+      "justificacion": "Limita cada rol a lo estrictamente necesario.",
+      "estado": "Planificado"
+    },
+    {
+      "id": "IA-2(1)",
+      "nombre": "Autenticación multifactor para cuentas privilegiadas",
+      "riesgo": "Acceso administrativo con una llave SSH robada.",
+      "aplicacion": "SSH de web-02 y bd-02 con llave ED25519 + TOTP (PAM) para el grupo administrador.",
+      "capa": "Identidad",
+      "requerimiento": [
+        "RNF-01"
+      ],
+      "justificacion": "Agrega un segundo factor a las cuentas con mayor privilegio.",
+      "estado": "Planificado"
+    },
+    {
+      "id": "SC-7",
+      "nombre": "Protección de límites",
+      "riesgo": "Exposición de la base de datos o de servicios a Internet.",
+      "aplicacion": "VPC-02 con subred privada sin ruta a Internet, Security Groups mínimos (3306 y 22 de bd-02 solo desde sg-web-02) y firewalld en ambas instancias.",
+      "capa": "Red",
+      "requerimiento": [
+        "RNF-02"
+      ],
+      "justificacion": "Segmenta la red y restringe puertos y orígenes.",
+      "estado": "Implementado"
+    },
+    {
+      "id": "AC-17",
+      "nombre": "Acceso remoto",
+      "riesgo": "Fuerza bruta o sesiones remotas abiertas indefinidamente.",
+      "aplicacion": "sshd_config.d/00-hardening.conf: PermitRootLogin no, PasswordAuthentication no, MaxAuthTries 3, LoginGraceTime 30; llaves ED25519; SSH a bd-02 solo a través de web-02. [Completar: ClientAlive*, MaxSessions y AllowGroups.]",
+      "capa": "Red",
+      "requerimiento": [
+        "RNF-01"
+      ],
+      "justificacion": "Controla y limita el acceso remoto por SSH.",
+      "estado": "Implementado"
+    },
+    {
+      "id": "AU-2",
+      "nombre": "Registro de eventos",
+      "riesgo": "Cambios críticos o uso de sudo sin trazabilidad.",
+      "aplicacion": "auditd con reglas sobre sudo, /etc/passwd, /etc/sudoers, sshd_config y accesos SSH; en la aplicación, tabla auditoria_app con cada inserción, edición o eliminación (usuario, IP y fecha).",
+      "capa": "Aplicación",
+      "requerimiento": [
+        "RNF-03"
+      ],
+      "justificacion": "Permite detectar e investigar acciones relevantes.",
+      "estado": "Planificado"
+    },
+    {
+      "id": "SC-28",
+      "nombre": "Protección de la información en reposo",
+      "riesgo": "Lectura de los datos o de los respaldos si se obtiene una copia del disco, del archivo .ibd o del volumen.",
+      "aplicacion": "Cifrado de tablas InnoDB, redo log y temporales de MariaDB en bd-02 (plugin file_key_management, innodb_encrypt_tables=FORCE) y volumen LUKS2 montado en /respaldos para los respaldos.",
+      "capa": "Aplicación",
+      "requerimiento": [
+        "RNF-03",
+        "RNF-06"
+      ],
+      "justificacion": "Como AWS Academy no permite cifrar EBS, el cifrado se aplica en el motor y en el SO: sin las claves los archivos de datos y los respaldos son ilegibles.",
+      "estado": "Planificado"
+    },
+    {
+      "id": "SC-8",
+      "nombre": "Confidencialidad e integridad de la transmisión",
+      "riesgo": "Captura o alteración de consultas, credenciales y datos en tránsito entre el usuario, web-02 y bd-02.",
+      "aplicacion": "TLS 1.2/1.3 obligatorio en MariaDB (require_secure_transport=ON, usuario app_web02 REQUIRE SSL) con certificado de bd-02 verificado por la app; HTTPS (mod_ssl) en web-02 con redirección desde HTTP.",
+      "capa": "Red",
+      "requerimiento": [
+        "RNF-02",
+        "RNF-06"
+      ],
+      "justificacion": "Cifra y protege la integridad de todo el tráfico de la aplicación, incluido el interno de la VPC.",
+      "estado": "Planificado"
+    },
+    {
+      "id": "SC-12",
+      "nombre": "Establecimiento y gestión de claves criptográficas",
+      "riesgo": "Pérdida o robo de las claves que protegen la BD y los respaldos.",
+      "aplicacion": "Archivo de claves de MariaDB cifrado (keyfile.enc + keyfile.key) en /etc/mysql/encryption con permisos 400 para mysql; llave privada de la CA y del servidor solo para root/mysql; llave LUKS en /root con permisos 400; copia de las claves en /respaldos.",
+      "capa": "Aplicación",
+      "requerimiento": [
+        "RNF-06"
+      ],
+      "justificacion": "El cifrado solo protege si las claves están separadas de los datos y con acceso mínimo.",
+      "estado": "Planificado"
+    },
+    {
+      "id": "CP-9",
+      "nombre": "Respaldo del sistema",
+      "riesgo": "Pérdida de datos por falla o error.",
+      "aplicacion": "cron diario de respaldo de la BD en /respaldos, restauración probada y snapshots de ambos volúmenes.",
+      "capa": "Proveedor",
+      "requerimiento": [
+        "RNF-04"
+      ],
+      "justificacion": "Asegura la recuperación del servicio.",
+      "estado": "Planificado"
+    }
+  ],
+  "componentes": [
+    {
+      "id": "COMP-01",
+      "componente": "Usuarios del SO (admin_02, dev_02, aud_02)",
+      "tipo": "Usuarios y roles",
+      "acceso": "Un usuario por grupo funcional con permisos mínimos y sudo restringido.",
+      "controles": [
+        "AC-6"
+      ]
+    },
+    {
+      "id": "COMP-02",
+      "componente": "Servicio SSH de web-02 y bd-02",
+      "tipo": "Endpoint administrativo",
+      "acceso": "Solo llaves ED25519, TOTP para administradores, sin root ni contraseña.",
+      "controles": [
+        "IA-2(1)",
+        "AC-17"
+      ]
+    },
+    {
+      "id": "COMP-03",
+      "componente": "Aplicación web (80/443)",
+      "tipo": "Endpoint público",
+      "acceso": "Expuesta a Internet solo en 80/443 mediante sg-web-02 y firewalld; HTTP redirige a HTTPS.",
+      "controles": [
+        "SC-7",
+        "SC-8"
+      ]
+    },
+    {
+      "id": "COMP-04",
+      "componente": "Base de datos ti3062_02",
+      "tipo": "Base de datos",
+      "acceso": "Usuario exclusivo app_web02@'10.2.1.%' solo con DML sobre las tablas de ti3062_02 (sin ALL ni '%'), TLS obligatorio y accesible solo desde sg-web-02.",
+      "controles": [
+        "AC-6",
+        "SC-7",
+        "SC-8",
+        "SC-28"
+      ]
+    },
+    {
+      "id": "COMP-05",
+      "componente": "Respaldos en /respaldos",
+      "tipo": "Almacenamiento",
+      "acceso": "Volumen LUKS con acceso solo para administración.",
+      "controles": [
+        "SC-28",
+        "CP-9"
+      ]
+    },
+    {
+      "id": "COMP-06",
+      "componente": "API de la aplicación (api/proyecto.php)",
+      "tipo": "API / endpoint",
+      "acceso": "Lectura (GET) pública; inserción, edición y eliminación (POST) con autenticación HTTP sobre HTTPS, solo JSON y registrada en auditoria_app.",
+      "controles": [
+        "AC-6",
+        "SC-8",
+        "AU-2"
+      ]
+    },
+    {
+      "id": "COMP-07",
+      "componente": "Claves de cifrado de MariaDB y certificados TLS",
+      "tipo": "Secretos criptográficos",
+      "acceso": "Solo root y el usuario mysql (permisos 400) en bd-02; credenciales de la app en /etc/ti3062/app.ini (640, root:apache) fuera del repositorio.",
+      "controles": [
+        "SC-12",
+        "SC-28"
+      ]
+    }
+  ],
+  "integracion": {
+    "identidad": "[Completar: cómo se integran AC-6 e IA-2(1) en las instancias.]",
+    "red": "[Completar: cómo se integran SC-7 y AC-17 en la VPC, Security Groups y UFW.]",
+    "aplicacion": "La aplicación de web-02 consulta y escribe todos sus datos en MariaDB a través de api/proyecto.php con el usuario exclusivo app_web02 (AC-6), por TLS 1.2/1.3 verificando el certificado de bd-02 contra una CA propia (SC-8). Los datos se guardan cifrados en disco con el cifrado de tablas InnoDB de MariaDB (file_key_management, AES; SC-28/SC-12) y los respaldos en un volumen LUKS (SC-28). La app se publica por HTTPS y las escrituras exigen autenticación; cada cambio queda en la tabla auditoria_app (AU-2).",
+    "proveedor": "AWS aporta la VPC, los Security Groups, la zona de disponibilidad us-east-1a y los snapshots EBS manuales (CP-9). AWS Academy no permite IAM, CloudTrail, cifrado EBS ni Data Lifecycle Manager, por eso el cifrado en reposo se resuelve en el motor de BD y en el SO."
+  },
+  "implementacion": {
+    "topologia": "VPC-02 (10.2.0.0/16) con subred pública 10.2.1.0/24 (web-02) enrutada al IGW-02 y subred privada 10.2.2.0/24 (bd-02) con tabla de rutas propia solo local.",
+    "zona": "us-east-1a (subredes public1-us-east-1a y private1-us-east-1a). Se usa una sola zona por la cuota del laboratorio y porque el volumen de respaldos (EBS) debe estar en la misma zona que bd-02; el riesgo de falla de zona se registra en R-01.",
+    "respaldo": "[Completar tras el Paso G de la guía: /usr/local/sbin/respaldo-bd.sh (mysqldump de ti3062_02 comprimido en /respaldos/mariadb, volumen LUKS) ejecutado por /etc/cron.d/respaldo-bd todos los días a las 03:30 UTC, retención 7 días.]",
+    "restauracion": "[Completar tras el Paso G: restauración del último respaldo en la base ti3062_02_restore y comparación de conteos de filas.]",
+    "snapshots": "Snapshots EBS manuales snap-web-02 y snap-bd-02 creados el 02-12-2026 (estado Completado). Data Lifecycle Manager no está disponible en AWS Academy; la automatización se propone como mejora.",
+    "endurecimiento": "SSH endurecido en web-02 y bd-02 (/etc/ssh/sshd_config.d/00-hardening.conf: PermitRootLogin no, PasswordAuthentication no, MaxAuthTries 3, LoginGraceTime 30, X11Forwarding no) con llave ED25519; firewalld en web-02 solo con http, https y ssh; usuario de BD app_web02@'10.2.1.%' con DML sobre ti3062_02 y TLS obligatorio. [Completar: grupos, sudoers, TOTP y auditd.]"
+  },
+  "red": [
+    {
+      "id": "NET-01",
+      "recurso": "VPC-02",
+      "tipo": "VPC",
+      "valor": "10.2.0.0/16",
+      "proposito": "Red aislada del proyecto."
+    },
+    {
+      "id": "NET-02",
+      "recurso": "Subred pública",
+      "tipo": "Subred",
+      "valor": "10.2.1.0/24 · ruta 0.0.0.0/0 → IGW-02",
+      "proposito": "Publicación de la aplicación web."
+    },
+    {
+      "id": "NET-03",
+      "recurso": "Subred privada",
+      "tipo": "Subred",
+      "valor": "10.2.2.0/24 · tabla de rutas propia solo local · sin IP pública automática",
+      "proposito": "Aislamiento de la base de datos."
+    },
+    {
+      "id": "NET-04",
+      "recurso": "IGW-02",
+      "tipo": "Internet Gateway",
+      "valor": "Asociado a VPC-02",
+      "proposito": "Salida a Internet de la subred pública."
+    },
+    {
+      "id": "NET-05",
+      "recurso": "web-02",
+      "tipo": "EC2 Amazon Linux 2023 (t3.micro)",
+      "valor": "Subred pública · IP privada 10.2.1.104 · sg-web-02 · Apache + PHP (HTTPS)",
+      "proposito": "Aplicación web del caso."
+    },
+    {
+      "id": "NET-06",
+      "recurso": "bd-02",
+      "tipo": "EC2 Amazon Linux 2023 (t3.micro)",
+      "valor": "Subred privada · IP privada 10.2.2.116 · sg-bd-02 · sin IP pública · MariaDB 10.5 (TLS, tablas cifradas)",
+      "proposito": "Motor de base de datos."
+    },
+    {
+      "id": "NET-07",
+      "recurso": "Volumen respaldos-02",
+      "tipo": "EBS gp3 1 GiB (LUKS2)",
+      "valor": "Adjunto a bd-02, montado en /respaldos",
+      "proposito": "Respaldos cifrados de la base de datos."
+    }
+  ],
+  "securityGroups": [
+    {
+      "id": "SG-01",
+      "sg": "sg-web-02",
+      "direccion": "Entrada",
+      "protocolo": "TCP",
+      "puerto": "80, 443",
+      "origen": "0.0.0.0/0",
+      "justificacion": "Acceso público a la aplicación web.",
+      "control": "SC-7"
+    },
+    {
+      "id": "SG-02",
+      "sg": "sg-web-02",
+      "direccion": "Entrada",
+      "protocolo": "TCP",
+      "puerto": "22",
+      "origen": "IP de administración del estudiante (/32)",
+      "justificacion": "Administración solo desde la IP del estudiante.",
+      "control": "AC-17"
+    },
+    {
+      "id": "SG-03",
+      "sg": "sg-bd-02",
+      "direccion": "Entrada",
+      "protocolo": "TCP",
+      "puerto": "3306",
+      "origen": "sg-web-02",
+      "justificacion": "Solo la instancia web accede al motor de BD.",
+      "control": "SC-7"
+    },
+    {
+      "id": "SG-04",
+      "sg": "sg-bd-02",
+      "direccion": "Entrada",
+      "protocolo": "TCP",
+      "puerto": "22",
+      "origen": "sg-web-02 (bastión)",
+      "justificacion": "SSH a la BD solo a través de web-02.",
+      "control": "AC-17"
+    }
+  ],
+  "bitacora": [
+    {
+      "id": "B-01",
+      "fecha": "2026-12-02",
+      "categoria": "Red",
+      "configuracion": "Creación de VPC-02 10.2.0.0/16 con subred pública 10.2.1.0/24, privada 10.2.2.0/24 e IGW (asistente VPC and more, sin NAT).",
+      "comando": "Consola VPC → Create VPC → VPC and more",
+      "justificacion": "Red propia del proyecto según la pauta; sin NAT permanente para que la BD no tenga salida.",
+      "responsable": "Estudiante 02",
+      "rol": "Administración",
+      "tarea": "T-05",
+      "control": "SC-7",
+      "evidencia": [
+        "EV-01",
+        "EV-05"
+      ]
+    },
+    {
+      "id": "B-02",
+      "fecha": "2026-12-02",
+      "categoria": "Security Groups",
+      "configuracion": "SG-web-02 (80 desde 0.0.0.0/0, 22 desde Mi IP) y SG-bd-02 (3306 y 22 desde sg-web-02).",
+      "comando": "Consola EC2 → Security Groups",
+      "justificacion": "Mínimo privilegio de red: el origen de la BD es el SG web, no un rango.",
+      "responsable": "Estudiante 02",
+      "rol": "Administración",
+      "tarea": "T-06",
+      "control": "SC-7",
+      "evidencia": [
+        "EV-02",
+        "EV-03"
+      ]
+    },
+    {
+      "id": "B-03",
+      "fecha": "2026-12-02",
+      "categoria": "Instancias",
+      "configuracion": "Lanzamiento de web-02 (subred pública, IP pública) y bd-02 (subred privada, sin IP pública), Amazon Linux 2023 t3.micro, llave ED25519 key-02.",
+      "comando": "Consola EC2 → Launch instance",
+      "justificacion": "Separación de la capa web y la capa de datos.",
+      "responsable": "Estudiante 02",
+      "rol": "Administración",
+      "tarea": "T-06",
+      "control": "SC-7",
+      "evidencia": [
+        "EV-04"
+      ]
+    },
+    {
+      "id": "B-04",
+      "fecha": "2026-12-02",
+      "categoria": "Aplicación",
+      "configuracion": "Instalación de MariaDB 10.5 en bd-02 mediante un NAT gateway temporal; luego se eliminó el NAT, la ruta 0.0.0.0/0 y la IP elástica.",
+      "comando": "sudo dnf install -y mariadb105-server; sudo systemctl enable --now mariadb; sudo mysql_secure_installation",
+      "justificacion": "La pauta permite salida temporal; el estado final queda sin Internet.",
+      "responsable": "Estudiante 02",
+      "rol": "Administración",
+      "tarea": "T-07",
+      "control": "SC-7",
+      "evidencia": [
+        "EV-06",
+        "EV-05"
+      ]
+    },
+    {
+      "id": "B-05",
+      "fecha": "2026-12-02",
+      "categoria": "Endurecimiento",
+      "configuracion": "Endurecimiento de SSH en web-02 y bd-02.",
+      "comando": "/etc/ssh/sshd_config.d/00-hardening.conf; sudo sshd -t && sudo systemctl restart sshd",
+      "justificacion": "Evita acceso como root, por contraseña y la fuerza bruta.",
+      "responsable": "Estudiante 02",
+      "rol": "Administración",
+      "tarea": "T-08",
+      "control": "AC-17",
+      "evidencia": [
+        "EV-07"
+      ]
+    },
+    {
+      "id": "B-06",
+      "fecha": "2026-12-02",
+      "categoria": "Endurecimiento",
+      "configuracion": "firewalld en web-02 solo con http y ssh (se quitaron dhcpv6-client y mdns).",
+      "comando": "sudo firewall-cmd --permanent --add-service=http --add-service=ssh; --remove-service=dhcpv6-client --remove-service=mdns",
+      "justificacion": "Firewall de host coherente con el Security Group.",
+      "responsable": "Estudiante 02",
+      "rol": "Administración",
+      "tarea": "T-08",
+      "control": "SC-7",
+      "evidencia": [
+        "EV-08"
+      ]
+    },
+    {
+      "id": "B-07",
+      "fecha": "2026-12-02",
+      "categoria": "Aplicación",
+      "configuracion": "Usuario de base de datos exclusivo app_web02@'10.2.1.%' con SELECT, INSERT, UPDATE y DELETE; clave cambiada por una robusta.",
+      "comando": "CREATE USER / GRANT / ALTER USER en MariaDB",
+      "justificacion": "Mínimo privilegio y acceso solo desde la subred web.",
+      "responsable": "Estudiante 02",
+      "rol": "Administración",
+      "tarea": "T-07",
+      "control": "AC-6",
+      "evidencia": [
+        "EV-09"
+      ]
+    },
+    {
+      "id": "B-08",
+      "fecha": "2026-12-02",
+      "categoria": "Disponibilidad",
+      "configuracion": "Snapshots EBS manuales de los volúmenes de web-02 y bd-02 (DLM no disponible en Academy).",
+      "comando": "Consola EC2 → Volúmenes → Crear instantánea",
+      "justificacion": "Punto de recuperación de ambas instancias.",
+      "responsable": "Estudiante 02",
+      "rol": "Administración",
+      "tarea": "T-10",
+      "control": "CP-9",
+      "evidencia": [
+        "EV-10"
+      ]
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "EV-01",
+      "titulo": "VPC-02 creada",
+      "descripcion": "Mapa de recursos de VPC-02 (10.2.0.0/16) con subred pública, privada e IGW.",
+      "referencia": [
+        "T-05",
+        "SC-7"
+      ],
+      "imagen": "evidencias/ev-01.png"
+    },
+    {
+      "id": "EV-02",
+      "titulo": "Reglas de entrada de SG-web-02",
+      "descripcion": "HTTP desde 0.0.0.0/0 y SSH solo desde la IP de administración.",
+      "referencia": [
+        "T-06",
+        "SC-7",
+        "AC-17"
+      ],
+      "imagen": "evidencias/ev-02.png"
+    },
+    {
+      "id": "EV-03",
+      "titulo": "Reglas de entrada de SG-bd-02",
+      "descripcion": "3306 y 22 solo desde sg-web-02.",
+      "referencia": [
+        "T-06",
+        "SC-7"
+      ],
+      "imagen": "evidencias/ev-03.png"
+    },
+    {
+      "id": "EV-04",
+      "titulo": "Instancias web-02 y bd-02",
+      "descripcion": "Consola EC2 con ambas instancias en ejecución; bd-02 sin IP pública.",
+      "referencia": [
+        "T-06"
+      ],
+      "imagen": "evidencias/ev-04.png"
+    },
+    {
+      "id": "EV-05",
+      "titulo": "Tabla de rutas de la subred privada",
+      "descripcion": "Solo la ruta 10.2.0.0/16 → local, sin salida a Internet.",
+      "referencia": [
+        "T-05",
+        "SC-7"
+      ],
+      "imagen": "evidencias/ev-05.png"
+    },
+    {
+      "id": "EV-06",
+      "titulo": "MariaDB activo en bd-02",
+      "descripcion": "systemctl status mariadb en estado active (running).",
+      "referencia": [
+        "T-07"
+      ],
+      "imagen": "evidencias/ev-06.png"
+    },
+    {
+      "id": "EV-07",
+      "titulo": "SSH endurecido",
+      "descripcion": "sshd -T con permitrootlogin no, passwordauthentication no y maxauthtries 3 en web-02 y bd-02.",
+      "referencia": [
+        "T-08",
+        "AC-17"
+      ],
+      "imagen": "evidencias/ev-07.png"
+    },
+    {
+      "id": "EV-08",
+      "titulo": "firewalld en web-02",
+      "descripcion": "firewall-cmd --list-all con services: http ssh.",
+      "referencia": [
+        "T-08",
+        "SC-7"
+      ],
+      "imagen": "evidencias/ev-08.png"
+    },
+    {
+      "id": "EV-09",
+      "titulo": "Privilegios del usuario de la aplicación",
+      "descripcion": "SHOW GRANTS de app_web02@'10.2.1.%' con solo SELECT, INSERT, UPDATE y DELETE.",
+      "referencia": [
+        "T-07",
+        "AC-6"
+      ],
+      "imagen": "evidencias/ev-09.png"
+    },
+    {
+      "id": "EV-10",
+      "titulo": "Snapshots de los volúmenes",
+      "descripcion": "snap-web-02 y snap-bd-02 en estado Completado.",
+      "referencia": [
+        "T-10",
+        "CP-9"
+      ],
+      "imagen": "evidencias/ev-10.png"
+    },
+    {
+      "id": "EV-12",
+      "titulo": "P2: puerto 3306 no accesible desde Internet",
+      "descripcion": "Test-NetConnection al puerto 3306: TcpTestSucceeded False.",
+      "referencia": [
+        "P2",
+        "SC-7"
+      ],
+      "imagen": "evidencias/ev-12.png"
+    },
+    {
+      "id": "EV-13",
+      "titulo": "P3: conexión web → BD y mínimo privilegio",
+      "descripcion": "Desde web-02, SELECT 1 funciona y DROP DATABASE da Access denied.",
+      "referencia": [
+        "P3",
+        "AC-6"
+      ],
+      "imagen": "evidencias/ev-13.png"
+    },
+    {
+      "id": "EV-14",
+      "titulo": "P4: bd-02 sin salida a Internet",
+      "descripcion": "ping -c 3 8.8.8.8 desde bd-02 con 100% packet loss.",
+      "referencia": [
+        "P4",
+        "SC-7"
+      ],
+      "imagen": "evidencias/ev-14.png"
+    },
+    {
+      "id": "EV-15",
+      "titulo": "P5: SSH sin llave rechazado",
+      "descripcion": "ssh -o PubkeyAuthentication=no responde Permission denied (publickey).",
+      "referencia": [
+        "P5",
+        "AC-17"
+      ],
+      "imagen": "evidencias/ev-15.png"
+    }
+  ],
+  "hallazgos": [
+    {
+      "id": "HZ-01",
+      "descripcion": "La aplicación se publicó por HTTP sin cifrar (el navegador muestra 'No seguro' en P1).",
+      "clasificacion": "Riesgo",
+      "prueba": "P1",
+      "requerimiento": [
+        "RNF-06"
+      ],
+      "control": [
+        "SC-8"
+      ],
+      "correccion": "HTTPS con mod_ssl, redirección 80 → 443 y regla 443 en sg-web-02/firewalld. Como no hay dominio, el certificado es autofirmado (ver R-05 y M-05)."
+    },
+    {
+      "id": "HZ-02",
+      "descripcion": "La base de datos se creó como app02, pero la pauta exige privilegios solo sobre ti3062_NN.",
+      "clasificacion": "Desviación",
+      "prueba": "P3",
+      "requerimiento": [
+        "RNF-02"
+      ],
+      "control": [
+        "AC-6"
+      ],
+      "correccion": "Se crea ti3062_02 con el esquema de la app, se otorgan permisos por tabla a app_web02 y se elimina app02."
+    },
+    {
+      "id": "HZ-03",
+      "descripcion": "La conexión web-02 → bd-02 (3306) viajaba sin cifrar dentro de la VPC (P3 sin TLS).",
+      "clasificacion": "Riesgo",
+      "prueba": "P3",
+      "requerimiento": [
+        "RNF-06"
+      ],
+      "control": [
+        "SC-8"
+      ],
+      "correccion": "TLS con CA propia, require_secure_transport=ON y app_web02 REQUIRE SSL; la app verifica el certificado de bd-02 (P10)."
+    },
+    {
+      "id": "HZ-04",
+      "descripcion": "bd-02 no tenía firewall de host porque sin salida a Internet no se podía instalar firewalld.",
+      "clasificacion": "Desviación",
+      "prueba": "P4",
+      "requerimiento": [
+        "RNF-02"
+      ],
+      "control": [
+        "SC-7"
+      ],
+      "correccion": "Ventana NAT temporal para instalar firewalld, cryptsetup y cronie; se elimina el NAT y se repite P4."
+    },
+    {
+      "id": "HZ-05",
+      "descripcion": "AWS Academy no permite cifrar los volúmenes EBS ni usar Data Lifecycle Manager.",
+      "clasificacion": "Comportamiento esperado",
+      "prueba": "T-10",
+      "requerimiento": [
+        "RNF-03",
+        "RNF-04"
+      ],
+      "control": [
+        "SC-28",
+        "CP-9"
+      ],
+      "correccion": "Cifrado en el motor (tablas InnoDB) y LUKS para los respaldos; snapshots manuales y cron diario de respaldo."
+    },
+    {
+      "id": "HZ-06",
+      "descripcion": "La primera clave del usuario de BD era débil y quedó visible en una captura.",
+      "clasificacion": "Falla",
+      "prueba": "P3",
+      "requerimiento": [
+        "RNF-02"
+      ],
+      "control": [
+        "AC-6"
+      ],
+      "correccion": "Clave reemplazada por una aleatoria de 32 caracteres, guardada solo en bd-02 y en /etc/ti3062/app.ini (fuera del repositorio)."
+    }
+  ],
+  "pruebas": [
+    {
+      "id": "P1",
+      "nombre": "Acceso a la aplicación desde Internet (80/443)",
+      "objetivo": "Verificar que la aplicación es accesible desde Internet y que inserta y lista datos desde la base de datos.",
+      "comando": "Navegador: https://<IP-pública-web-02> → Gestión y planificación → + Agregar tarea (se inserta en ti3062_02) y ver la lista; en bd-02: SELECT codigo, nombre FROM ti3062_02.tareas;",
+      "esperado": "Aplicación operativa, inserta y lista datos",
+      "obtenido": "",
+      "estado": "Pendiente",
+      "control": [
+        "SC-7",
+        "SC-8"
+      ],
+      "evidencia": []
+    },
+    {
+      "id": "P2",
+      "nombre": "Escaneo de puertos a bd-02 desde el exterior",
+      "objetivo": "Confirmar que la BD no es alcanzable desde Internet.",
+      "comando": "PowerShell (equipo externo): Test-NetConnection <IP-pública-web-02> -Port 3306 ; bd-02 no tiene IP pública (consola EC2)",
+      "esperado": "Sin acceso; sin IP pública",
+      "obtenido": "TcpTestSucceeded : False. bd-02 no tiene IPv4 pública, por lo que no es alcanzable desde Internet (02-12-2026).",
+      "estado": "Aprobada",
+      "control": [
+        "SC-7"
+      ],
+      "evidencia": [
+        "EV-12",
+        "EV-04"
+      ]
+    },
+    {
+      "id": "P3",
+      "nombre": "Conexión web → BD con el usuario de aplicación",
+      "objetivo": "Verificar conexión solo desde web-02.",
+      "comando": "web-02: mysql -h 10.2.2.116 -u app_web02 -p ; SELECT 1; DROP DATABASE …;",
+      "esperado": "Conexión exitosa solo desde web-02",
+      "obtenido": "Conexión exitosa desde web-02 con app_web02; SELECT 1 funciona y DROP DATABASE responde Access denied (02-12-2026). Se repetirá con TLS y la base ti3062_02 (ver P10).",
+      "estado": "Aprobada",
+      "control": [
+        "AC-6",
+        "SC-7"
+      ],
+      "evidencia": [
+        "EV-13"
+      ]
+    },
+    {
+      "id": "P4",
+      "nombre": "Salida a Internet desde bd-02",
+      "objetivo": "Confirmar que bd-02 no tiene salida a Internet.",
+      "comando": "bd-02: ping -c 3 8.8.8.8 ; curl -m 5 https://google.com",
+      "esperado": "Falla",
+      "obtenido": "100% packet loss y curl sin conexión; web-02 sí responde, lo que confirma que solo bd-02 está aislada (02-12-2026).",
+      "estado": "Aprobada",
+      "control": [
+        "SC-7"
+      ],
+      "evidencia": [
+        "EV-14"
+      ]
+    },
+    {
+      "id": "P5",
+      "nombre": "SSH con contraseña o como root",
+      "objetivo": "Verificar el endurecimiento de SSH.",
+      "comando": "PowerShell: ssh -o PubkeyAuthentication=no ec2-user@<IP-pública-web-02> ; sudo sshd -T | grep -i permitrootlogin",
+      "esperado": "Rechazado",
+      "obtenido": "Permission denied (publickey): el servidor no ofrece autenticación por contraseña. sshd -T muestra permitrootlogin no (02-12-2026).",
+      "estado": "Aprobada",
+      "control": [
+        "AC-17"
+      ],
+      "evidencia": [
+        "EV-15",
+        "EV-07"
+      ]
+    },
+    {
+      "id": "P6",
+      "nombre": "SSH administrativo sin código TOTP",
+      "objetivo": "Verificar MFA del grupo administrador.",
+      "comando": "ssh admin_02@<IP> (sin ingresar el código TOTP)",
+      "esperado": "Rechazado",
+      "obtenido": "",
+      "estado": "Pendiente",
+      "control": [
+        "IA-2(1)"
+      ],
+      "evidencia": []
+    },
+    {
+      "id": "P7",
+      "nombre": "Comando no autorizado en sudoers",
+      "objetivo": "Verificar privilegio mínimo y auditoría.",
+      "comando": "sudo systemctl restart ssh (como dev_02) ; sudo ausearch -k sudo",
+      "esperado": "Denegado y registrado en auditd",
+      "obtenido": "",
+      "estado": "Pendiente",
+      "control": [
+        "AC-6",
+        "AU-2"
+      ],
+      "evidencia": []
+    },
+    {
+      "id": "P8",
+      "nombre": "Lectura del volumen LUKS cerrado",
+      "objetivo": "Verificar cifrado en reposo.",
+      "comando": "bd-02: sudo umount /respaldos ; sudo cryptsetup close respaldos ; sudo strings /dev/nvme1n1 | grep -c 'INSERT INTO'",
+      "esperado": "Datos ilegibles (0 coincidencias) con el volumen cerrado",
+      "obtenido": "",
+      "estado": "Pendiente",
+      "control": [
+        "SC-28",
+        "SC-12"
+      ],
+      "evidencia": []
+    },
+    {
+      "id": "P9",
+      "nombre": "Cifrado en reposo de las tablas de la BD",
+      "objetivo": "Verificar que los archivos de datos de ti3062_02 en disco están cifrados y no exponen texto legible.",
+      "comando": "bd-02: SELECT NAME, ENCRYPTION_SCHEME, CURRENT_KEY_ID FROM information_schema.INNODB_TABLESPACES_ENCRYPTION WHERE NAME LIKE 'ti3062_02/%'; sudo strings /var/lib/mysql/ti3062_02/tareas.ibd | grep -c 'VPC'",
+      "esperado": "ENCRYPTION_SCHEME = 1 en todas las tablas y 0 coincidencias de texto en el .ibd (antes del cifrado sí aparecía)",
+      "obtenido": "",
+      "estado": "Pendiente",
+      "control": [
+        "SC-28",
+        "SC-12"
+      ],
+      "evidencia": []
+    },
+    {
+      "id": "P10",
+      "nombre": "Conexión web → BD sin TLS rechazada",
+      "objetivo": "Verificar que la BD solo acepta conexiones cifradas y que la app usa TLS verificado.",
+      "comando": "web-02: mysql -h ip-10-2-2-116.ec2.internal -u app_web02 -p --skip-ssl ti3062_02 ; mysql … --ssl-ca=/etc/ti3062/ca.pem --ssl-verify-server-cert -e \"SHOW SESSION STATUS LIKE 'Ssl_%'\"",
+      "esperado": "Sin TLS: rechazada. Con TLS: conexión exitosa mostrando Ssl_version TLSv1.3 (o 1.2) y Ssl_cipher",
+      "obtenido": "",
+      "estado": "Pendiente",
+      "control": [
+        "SC-8",
+        "AC-6"
+      ],
+      "evidencia": []
+    }
+  ],
+  "cia": [
+    {
+      "id": "CIA-01",
+      "dimension": "Confidencialidad",
+      "controles": [
+        "AC-6",
+        "IA-2(1)",
+        "SC-7",
+        "SC-8",
+        "SC-28",
+        "SC-12"
+      ],
+      "analisis": "[Completar tras la validación.]"
+    },
+    {
+      "id": "CIA-02",
+      "dimension": "Integridad",
+      "controles": [
+        "AC-6",
+        "AU-2",
+        "SC-8"
+      ],
+      "analisis": "[Completar tras la validación.]"
+    },
+    {
+      "id": "CIA-03",
+      "dimension": "Disponibilidad",
+      "controles": [
+        "CP-9",
+        "SC-7"
+      ],
+      "analisis": "[Completar tras la validación.]"
+    }
+  ],
+  "riesgos": [
+    {
+      "id": "R-01",
+      "descripcion": "Ambas instancias en una sola zona de disponibilidad.",
+      "impacto": "Alto",
+      "detalleImpacto": "Una falla de la zona deja el servicio fuera de línea.",
+      "tratamiento": "Evaluar despliegue multi-AZ."
+    },
+    {
+      "id": "R-02",
+      "descripcion": "Los respaldos se guardan en la misma instancia de la BD.",
+      "impacto": "Medio",
+      "detalleImpacto": "Si se pierde bd-02 se pueden perder también los respaldos recientes.",
+      "tratamiento": "Copia externa cifrada de los respaldos."
+    },
+    {
+      "id": "R-03",
+      "descripcion": "Sin IAM ni CloudTrail en AWS Academy: auditoría solo a nivel de SO.",
+      "impacto": "Medio",
+      "detalleImpacto": "Cambios en la consola AWS no quedan auditados.",
+      "tratamiento": "Habilitar CloudTrail en una cuenta productiva."
+    },
+    {
+      "id": "R-04",
+      "descripcion": "Las claves de cifrado de MariaDB y la llave del volumen LUKS residen en el mismo servidor bd-02.",
+      "impacto": "Medio",
+      "detalleImpacto": "Quien obtenga acceso root a bd-02 podría leer las claves y descifrar los datos; el cifrado protege copias del disco, no un servidor comprometido.",
+      "tratamiento": "Gestor de claves externo (AWS KMS o HashiCorp Vault) en una cuenta productiva."
+    },
+    {
+      "id": "R-05",
+      "descripcion": "El certificado HTTPS de web-02 es autofirmado porque no hay dominio y la IP pública cambia.",
+      "impacto": "Bajo",
+      "detalleImpacto": "El navegador muestra una advertencia y un usuario podría aceptar un certificado falso (MITM).",
+      "tratamiento": "Dominio propio con certificado de una CA pública (ACM + ALB o Let's Encrypt) e IP elástica."
+    }
+  ],
+  "gobierno": [
+    {
+      "id": "GTI-01",
+      "ambito": "Identidad",
+      "lineamiento": "Identidades individuales por rol.",
+      "implementacion": "[Completar]",
+      "controles": [
+        "AC-6",
+        "IA-2(1)"
+      ]
+    },
+    {
+      "id": "GTI-02",
+      "ambito": "Acceso",
+      "lineamiento": "Mínimo privilegio y acceso remoto controlado.",
+      "implementacion": "[Completar]",
+      "controles": [
+        "AC-17",
+        "SC-7"
+      ]
+    },
+    {
+      "id": "GTI-03",
+      "ambito": "Monitoreo",
+      "lineamiento": "Trazabilidad de acciones críticas.",
+      "implementacion": "[Completar]",
+      "controles": [
+        "AU-2"
+      ]
+    },
+    {
+      "id": "GTI-04",
+      "ambito": "Continuidad",
+      "lineamiento": "Recuperación ante fallas.",
+      "implementacion": "[Completar]",
+      "controles": [
+        "CP-9"
+      ]
+    },
+    {
+      "id": "GTI-05",
+      "ambito": "Respaldo",
+      "lineamiento": "Respaldos periódicos, cifrados y probados.",
+      "implementacion": "[Completar]",
+      "controles": [
+        "CP-9",
+        "SC-28",
+        "SC-12"
+      ]
+    }
+  ],
+  "mejoras": [
+    {
+      "id": "M-01",
+      "accion": "Desplegar la solución en dos zonas de disponibilidad.",
+      "control": "CP-7",
+      "fundamento": "NIST CP-7 sitio de procesamiento alternativo; buenas prácticas de alta disponibilidad.",
+      "prioridad": "Media",
+      "riesgo": "R-01"
+    },
+    {
+      "id": "M-02",
+      "accion": "Copiar los respaldos cifrados a un almacenamiento externo (ej. S3 con cifrado).",
+      "control": "CP-9(8)",
+      "fundamento": "NIST CP-9(8) protección criptográfica de respaldos; regla 3-2-1.",
+      "prioridad": "Alta",
+      "riesgo": "R-02"
+    },
+    {
+      "id": "M-03",
+      "accion": "Centralizar y revisar los registros de auditoría (CloudTrail/CloudWatch en cuenta productiva).",
+      "control": "AU-6",
+      "fundamento": "NIST AU-6 revisión, análisis y reporte de auditoría.",
+      "prioridad": "Media",
+      "riesgo": "R-03"
+    },
+    {
+      "id": "M-04",
+      "accion": "Mover las claves de cifrado de MariaDB a un gestor externo (plugin aws_key_management con AWS KMS o hashicorp_key_management) con rotación periódica.",
+      "control": "SC-12",
+      "fundamento": "NIST SC-12 gestión de claves y SC-28(1) protección criptográfica; separación de claves y datos.",
+      "prioridad": "Media",
+      "riesgo": "R-04"
+    },
+    {
+      "id": "M-05",
+      "accion": "Publicar la aplicación con un dominio y un certificado de una CA pública (ACM + ALB), con HSTS.",
+      "control": "SC-8",
+      "fundamento": "NIST SC-8(1) protección criptográfica en tránsito y SC-17 certificados de infraestructura de clave pública.",
+      "prioridad": "Media",
+      "riesgo": "R-05"
+    }
+  ],
+  "cierre": {
+    "conclusion": "[Completar al finalizar el proyecto.]"
+  }
+}
