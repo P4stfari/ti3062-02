@@ -57,11 +57,19 @@ const BD = {
       r.onerror = () => mal(r.error);
     });
   },
-  async escribir(valor) {
+  async leerClave(clave) {
+    const db = await this.abrir();
+    return new Promise((ok, mal) => {
+      const r = db.transaction('proyecto').objectStore('proyecto').get(clave);
+      r.onsuccess = () => ok(r.result ?? null);
+      r.onerror = () => mal(r.error);
+    });
+  },
+  async escribir(valor, clave = 'actual') {
     const db = await this.abrir();
     return new Promise((ok, mal) => {
       const tx = db.transaction('proyecto', 'readwrite');
-      tx.objectStore('proyecto').put(valor, 'actual');
+      tx.objectStore('proyecto').put(valor, clave);
       tx.oncomplete = () => ok();
       tx.onerror = () => mal(tx.error);
     });
@@ -175,10 +183,41 @@ async function reemplazarProyecto(datos) {
   return null;
 }
 
-async function cargarDesdeRepositorio() {
+async function leerRepositorio() {
   const r = await fetch(ARCHIVO_DATOS + '?t=' + Date.now(), { cache: 'no-store' });
   if (!r.ok) throw new Error('No se encontró ' + ARCHIVO_DATOS + ' (HTTP ' + r.status + ')');
-  return normalizar(await r.json());
+  const textoJSON = await r.text();
+  return { datos: normalizar(JSON.parse(textoJSON)), firma: firmaTexto(textoJSON) };
+}
+
+async function cargarDesdeRepositorio() {
+  const { datos, firma } = await leerRepositorio();
+  await BD.escribir({ firma, sincronizado: new Date().toISOString() }, 'repo').catch(() => {});
+  return datos;
+}
+
+/* Huella simple del archivo publicado, para saber si cambió desde la última vez que se cargó */
+function firmaTexto(t) {
+  let h = 0;
+  for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0;
+  return t.length + ':' + h;
+}
+
+/* Modo local: si el data/proyecto-02.json publicado cambió (p. ej. se editó y subió a GitHub),
+   se carga esa versión en vez de la copia antigua guardada en el navegador. */
+async function datosLocalesOActualizados(guardado) {
+  let repo;
+  try { repo = await leerRepositorio(); } catch (e) { console.warn(e); return guardado; }
+  const ultimo = await BD.leerClave('repo').catch(() => null);
+  if (ultimo && ultimo.firma === repo.firma) return guardado;          // el repositorio no ha cambiado
+  const editadoDespues = !!guardado.actualizado && (!ultimo || guardado.actualizado > ultimo.sincronizado);
+  if (editadoDespues && !confirm('El archivo data/proyecto-02.json publicado cambió, pero también hay cambios en este navegador que no están en el repositorio.\n\nAceptar: cargar la versión del repositorio.\nCancelar: seguir con los datos de este navegador.')) {
+    await BD.escribir({ firma: repo.firma, sincronizado: new Date().toISOString() }, 'repo').catch(() => {});
+    return guardado;
+  }
+  await BD.escribir(repo.datos).catch(() => {});
+  await BD.escribir({ firma: repo.firma, sincronizado: new Date().toISOString() }, 'repo').catch(() => {});
+  return repo.datos;
 }
 
 async function iniciar() {
@@ -194,7 +233,7 @@ async function iniciar() {
   if (modo === 'local') {
     try {
       const guardado = await BD.leer();
-      if (guardado) estado = normalizar(guardado);
+      if (guardado) estado = await datosLocalesOActualizados(normalizar(guardado));
     } catch (e) { console.warn('IndexedDB no disponible', e); }
     if (!estado) {
       try { estado = await cargarDesdeRepositorio(); await BD.escribir(estado).catch(() => {}); }
