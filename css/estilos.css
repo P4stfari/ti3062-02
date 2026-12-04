@@ -13,6 +13,9 @@ code { background: var(--claro); padding: 1px 5px; border-radius: 4px; }
 .barra { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 20px; background: var(--panel); border-bottom: 1px solid var(--borde); }
 .marca strong { display: block; font-size: 16px; }
 .sub, .estado { color: var(--suave); font-size: 13px; }
+.estado.error { color: #b42318; font-weight: 600; }
+body[data-modo="bd"] .estado::before { content: "● "; color: #12805c; }
+body[data-modo="bd"] .estado.error::before { color: #b42318; }
 .acciones-globales { display: flex; align-items: center; gap: 12px; }
 
 .layout { display: grid; grid-template-columns: 230px 1fr; min-height: calc(100vh - 58px); }
