@@ -3,7 +3,7 @@
 Aplicación web que reemplaza al informe tradicional del Proyecto Integrador Cloud (Evaluación 4, TI3062 Gestión de Seguridad de la Información). Registra la planificación, la problemática, el análisis cloud, los controles NIST, la bitácora con evidencias y la validación del proyecto, y genera el documento técnico en PDF a partir de esos datos.
 
 - **Autor:** Joe (número de lista 02)
-- **URL publicada:** https://ti3062-02.pages.dev](https://ti3062-02-3ah.pages.dev/ (copia estática con JSON)
+- **URL publicada:** https://ti3062-02-3ah.pages.dev/ (copia estática con JSON)
 - **App conectada a la base de datos:** https://IP-pública-de-web-02 (AWS, MariaDB en bd-02)
 - **Repositorio:** https://github.com/P4stfari/ti3062-02
 - **Archivo de datos:** [`data/proyecto-02.json`](data/proyecto-02.json)
