@@ -1,0 +1,10 @@
+## ti3062-02 · /etc/audit/rules.d/ti3062.rules (web-02 y bd-02) · AU-2, AU-12
+-w /etc/passwd -p wa -k identidad
+-w /etc/group -p wa -k identidad
+-w /etc/shadow -p wa -k identidad
+-w /etc/sudoers -p wa -k sudoers
+-w /etc/sudoers.d/ -p wa -k sudoers
+-w /etc/ssh/sshd_config -p wa -k sshd
+-w /etc/ssh/sshd_config.d/ -p wa -k sshd
+-w /usr/bin/sudo -p x -k uso_sudo
+-w /var/log/lastlog -p wa -k accesos

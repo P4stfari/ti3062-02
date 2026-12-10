@@ -1,0 +1,4 @@
+# ti3062-02 · web-02 · /etc/sudoers.d/ti3062-02 (440) · AC-6
+%administracion_02 ALL=(ALL) ALL
+%desarrollo_02     ALL=(root) /usr/bin/systemctl restart httpd, /usr/bin/systemctl status httpd, /usr/bin/systemctl restart php-fpm, /usr/bin/tail -n 50 /var/log/httpd/error_log
+%auditoria_02      ALL=(root) /usr/sbin/ausearch, /usr/sbin/aureport

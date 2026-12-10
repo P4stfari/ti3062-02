@@ -1,0 +1,4 @@
+# ti3062-02 · bd-02 · /etc/sudoers.d/ti3062-02 (440) · AC-6
+%administracion_02 ALL=(ALL) ALL
+%desarrollo_02     ALL=(root) /usr/bin/systemctl status mariadb, /usr/bin/systemctl restart mariadb
+%auditoria_02      ALL=(root) /usr/sbin/ausearch, /usr/sbin/aureport
