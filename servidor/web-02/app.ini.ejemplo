@@ -1,0 +1,9 @@
+; ti3062-02 · web-02 · copiar a /etc/ti3062/app.ini (root:apache, chmod 640)
+; Credenciales del sistema de gestión servido en https://IP-ELASTICA/gestion/
+; El archivo real con la clave NUNCA se sube a GitHub.
+host    = 10.2.2.116
+puerto  = 3306
+base    = ti3062_02
+usuario = gestion_02
+clave   = "PEGAR_AQUI_LA_CLAVE"
+; ssl_ca = /etc/ti3062/ca.pem   ; activar cuando bd-02 tenga TLS (mejora M-07)
