@@ -1,7 +1,0 @@
-; ti3062-02 · web-02 · copiar a /etc/ti3062/caso.ini (root:apache, chmod 640)
-; El archivo real con la clave NUNCA se sube a GitHub.
-host    = 10.2.2.116
-puerto  = 3306
-base    = ti3062_02
-usuario = app_web02
-clave   = "PEGAR_AQUI_LA_CLAVE"
