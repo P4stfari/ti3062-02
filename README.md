@@ -7,6 +7,7 @@ Aplicación web que reemplaza al informe tradicional del Proyecto Integrador Clo
 - **App conectada a la base de datos:** https://184.196.189.186 (AWS, MariaDB en bd-02)
 - **Repositorio:** https://github.com/P4stfari/ti3062-02
 - **Archivo de datos:** [`data/proyecto-02.json`](data/proyecto-02.json)
+- **Sistema de gestión conectado a db:** https://184.196.189.186/gestion/ "Disponible solo con el laboratorio AWS encendido; certificado autofirmado"
 
 ## Módulos
 
