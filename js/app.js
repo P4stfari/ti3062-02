@@ -4,10 +4,14 @@
    Dos modos de persistencia, elegidos automáticamente al cargar:
    - 'bd'    : servido desde web-02. Lee y escribe en MariaDB (bd-02) a través de api/proyecto.php
                (conexión TLS). Cada cambio se guarda en la BD y la vista se vuelve a consultar desde ella.
-   - 'local' : Cloudflare Pages (sin servidor). Datos en el navegador (IndexedDB) y en data/proyecto-02.json. */
+   - 'local' : Cloudflare Pages (sin servidor). Datos en el navegador (IndexedDB) y en data/proyecto-02.json.
+   En Cloudflare se intenta primero leer MariaDB a través de la API de web-02 (solo lectura, CORS).
+   Si web-02 no responde (laboratorio apagado), se usa el modo 'local'. */
 
 const ARCHIVO_DATOS = 'data/proyecto-02.json';
-const API = 'api/proyecto.php';
+const API_WEB02 = 'https://184.196.189.186/gestion/api/proyecto.php';
+const EN_CLOUDFLARE = /\.(pages|workers)\.dev$/.test(location.hostname);
+const API = EN_CLOUDFLARE ? API_WEB02 : 'api/proyecto.php';
 let estado = null;
 let modo = 'local';      // 'bd' | 'local'
 let servidor = null;     // información de la conexión a MariaDB (solo modo 'bd')
@@ -86,6 +90,7 @@ function avisoEstado(textoEstado, error = false) {
 }
 
 async function api(accion, cuerpo) {
+  if (EN_CLOUDFLARE) throw new Error('Solo lectura en Cloudflare: los datos vienen de MariaDB vía web-02. Para modificarlos usa https://184.196.189.186/gestion/');
   const r = await fetch(API + '?accion=' + encodeURIComponent(accion), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -102,8 +107,11 @@ async function api(accion, cuerpo) {
 /* Devuelve el proyecto consultado en MariaDB, o null si no hay API (p. ej. Cloudflare Pages) */
 async function consultarBD() {
   let r;
-  try { r = await fetch(API + '?t=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' }); }
-  catch (e) { return null; }
+  const corte = new AbortController();
+  const reloj = setTimeout(() => corte.abort(), EN_CLOUDFLARE ? 8000 : 20000);
+  try { r = await fetch(API + '?t=' + Date.now(), { cache: 'no-store', credentials: EN_CLOUDFLARE ? 'omit' : 'same-origin', signal: corte.signal }); }
+  catch (e) { if (EN_CLOUDFLARE) console.warn('web-02 no respondió; se usan los datos del navegador', e); return null; }
+  finally { clearTimeout(reloj); }
   if (!(r.headers.get('content-type') || '').includes('application/json')) return null;
   const d = await r.json().catch(() => null);
   if (!d) return null;
@@ -116,7 +124,8 @@ async function consultarBD() {
 function avisoConexion() {
   if (modo !== 'bd' || !servidor) return;
   const tls = servidor.tls ? `TLS ${servidor.tlsVersion || ''} ${servidor.tls}`.replace(/\s+/g, ' ') : 'sin TLS';
-  avisoEstado(`MariaDB ${servidor.base} · ${tls} · consultado ${horaCL()}`, !servidor.tls);
+  const via = EN_CLOUDFLARE ? ' (vía web-02, solo lectura)' : '';
+  avisoEstado(`MariaDB ${servidor.base}${via} · ${tls} · consultado ${horaCL()}`, !servidor.tls);
 }
 
 async function recargarDesdeBD() {
@@ -225,10 +234,14 @@ async function iniciar() {
     const d = await consultarBD();
     if (d) { estado = d; modo = 'bd'; }
   } catch (e) {
-    // La API existe (web-02) pero la BD no respondió: no se usan datos del navegador para no mezclar fuentes
-    modo = 'bd';
-    estado = estadoVacio();
-    avisoEstado(e.message, true);
+    if (EN_CLOUDFLARE) {
+      console.warn('La API de web-02 respondió con error; se usan los datos del navegador', e);
+    } else {
+      // La API existe (web-02) pero la BD no respondió: no se usan datos del navegador para no mezclar fuentes
+      modo = 'bd';
+      estado = estadoVacio();
+      avisoEstado(e.message, true);
+    }
   }
   if (modo === 'local') {
     try {
